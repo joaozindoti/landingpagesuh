@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Suelle Alves em Pedreiras | Lista de prioridade</title>
+    <meta name="description" content="A fonoaudióloga infantil Suelle Alves está voltando para Pedreiras - MA. Entre na lista de prioridade para a avaliação do seu filho.">
+    <meta name="theme-color" content="#FBF8F5">
+    <link rel="icon" href="img/marca.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --creme: #FBF8F5;
+            --cartao: #F4EEEB;
+            --linho: #E9DFD7;
+            --tinta: #2A211C;
+            --suave: #6E6058;
+            --terra: #A6603A;
+            --terra-escuro: #8E4F2E;
+            --ceu: #DDEBF4;
+            --sol: #FBEBC0;
+            --menta: #DDEEE0;
+            --rosa: #F7E0DA;
+            --lilas: #E8E1F3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Instrument Sans', system-ui, sans-serif;
+            color: var(--tinta);
+            background: var(--creme);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: url('img/ambiente.webp') center / cover;
+            opacity: .45;
+        }
+
+        .app {
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+        }
+
+        /* Topo: marca + barra de progresso */
+        .topo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 4px 14px;
+        }
+
+        .topo img {
+            width: 36px;
+            height: 36px;
+        }
+
+        .topo b {
+            display: block;
+            font-size: 15px;
+            letter-spacing: -.01em;
+        }
+
+        .topo small {
+            font-size: 12px;
+            color: var(--suave);
+        }
+
+        .progresso {
+            height: 6px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .7);
+            overflow: hidden;
+            margin: 0 4px 16px;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .progresso.ativo {
+            opacity: 1;
+        }
+
+        .progresso i {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: var(--terra);
+            transition: width .45s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        /* Cartão que troca de tela */
+        .cartao {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, .82);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(233, 223, 215, .8);
+            border-radius: 28px;
+            overflow: hidden;
+        }
+
+        .tela {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            padding: 26px 22px 22px;
+            animation: entrar .45s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .tela.ativa {
+            display: flex;
+        }
+
+        @keyframes entrar {
+            from {
+                opacity: 0;
+                transform: translateX(18px);
+            }
+        }
+
+        .tela.voltando {
+            animation-name: voltar;
+        }
+
+        @keyframes voltar {
+            from {
+                opacity: 0;
+                transform: translateX(-18px);
+            }
+        }
+
+        /* Tela de abertura */
+        .capa-foto {
+            position: relative;
+            margin: -26px -22px 0;
+            height: 300px;
+            background: var(--cartao);
+        }
+
+        .capa-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 14%;
+            -webkit-mask-image: linear-gradient(#000 70%, transparent);
+            mask-image: linear-gradient(#000 70%, transparent);
+        }
+
+        .selo {
+            position: absolute;
+            left: 18px;
+            top: 18px;
+            background: var(--sol);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 99px;
+        }
+
+        .brinquedo {
+            position: absolute;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 10px rgba(110, 72, 48, .18));
+            animation: flutuar 6s ease-in-out infinite;
+        }
+
+        @keyframes flutuar {
+            50% {
+                translate: 0 -7px;
+            }
+        }
+
+        .rotulo {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--terra);
+            margin-bottom: 10px;
+        }
+
+        h1,
+        h2 {
+            letter-spacing: -.03em;
+            line-height: 1.06;
+            text-wrap: balance;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 31px;
+        }
+
+        h2 {
+            font-size: 27px;
+        }
+
+        .texto {
+            margin-top: 12px;
+            font-size: 16px;
+            line-height: 1.55;
+            color: var(--suave);
+            text-wrap: pretty;
+        }
+
+        .lista-bene {
+            list-style: none;
+            padding: 0;
+            margin-top: 16px;
+            display: grid;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        .lista-bene li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lista-bene span {
+            width: 30px;
+            height: 30px;
+            flex: none;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+        }
+
+        /* Campos */
+        .campo {
+            margin-top: 22px;
+            width: 100%;
+            font: inherit;
+            font-size: 19px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            border: 1.5px solid var(--linho);
+            background: #fff;
+            color: var(--tinta);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .campo:focus {
+            border-color: var(--terra);
+            box-shadow: 0 0 0 4px rgba(166, 96, 58, .12);
+        }
+
+        .campo.erro {
+            border-color: #C25C46;
+            animation: tremer .35s;
+        }
+
+        @keyframes tremer {
+            25% {
+                transform: translateX(-5px);
+            }
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        .aviso {
+            min-height: 20px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #C25C46;
+        }
+
+        .idades {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .idades button {
+            font: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            padding: 14px 0;
+            border-radius: 14px;
+            border: 1.5px solid transparent;
+            background: var(--c);
+            color: var(--tinta);
+            cursor: pointer;
+            transition: transform .15s, border-color .2s, background .2s;
+        }
+
+        .idades button small {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--suave);
+        }
+
+        .idades button:active {
+            transform: scale(.96);
+        }
+
+        .idades button[aria-pressed="true"] {
+            background: var(--terra);
+            color: var(--creme);
+        }
+
+        .idades button[aria-pressed="true"] small {
+            color: rgba(251, 248, 245, .8);
+        }
+
+        .consentimento {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 13px;
+            line-height: 1.45;
+            color: var(--suave);
+        }
+
+        .consentimento input {
+            width: 20px;
+            height: 20px;
+            flex: none;
+            accent-color: var(--terra);
+            margin-top: 1px;
+        }
+
+        /* Botões */
+        .acoes {
+            margin-top: auto;
+            padding-top: 22px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            font: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            border: 0;
+            border-radius: 99px;
+            padding: 17px 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: background .2s, transform .15s;
+        }
+
+        .btn:active {
+            transform: translateY(1px) scale(.99);
+        }
+
+        .btn-terra {
+            background: var(--terra);
+            color: var(--creme);
+        }
+
+        .btn-terra:hover {
+            background: var(--terra-escuro);
+        }
+
+        .btn-voltar {
+            flex: none;
+            width: 56px;
+            padding: 0;
+            background: var(--cartao);
+            color: var(--tinta);
+            font-size: 20px;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: #fff;
+        }
+
+        .nota {
+            text-align: center;
+            font-size: 12px;
+            color: var(--suave);
+            margin-top: 12px;
+        }
+
+        /* Tela final */
+        .confete {
+            display: flex;
+            justify-content: center;
+            margin: 6px 0 18px;
+        }
+
+        .resumo {
+            margin-top: 18px;
+            background: var(--cartao);
+            border-radius: 18px;
+            padding: 16px 18px;
+            font-size: 15px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .resumo div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .resumo dt {
+            color: var(--suave);
+        }
+
+        .resumo dd {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tela,
+            .brinquedo,
+            .campo.erro {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Brinquedos do site, reaproveitados -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs><clipPath id="clip-bola"><circle cx="50" cy="50" r="34" /></clipPath></defs>
+        <symbol id="t-blocos" viewBox="0 0 100 100">
+            <rect x="11" y="56" width="36" height="36" rx="7" fill="#6E9FC6" /><rect x="8" y="53" width="36" height="36" rx="7" fill="#9CC3E0" />
+            <text x="26" y="79" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-weight="700" font-size="24" fill="#fff">A</text>
+            <rect x="55" y="56" width="36" height="36" rx="7" fill="#D9AE3E" /><rect x="52" y="53" width="36" height="36" rx="7" fill="#F2CF6B" />
+            <text x="70" y="79" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-weight="700" font-size="24" fill="#fff">B</text>
+            <g transform="rotate(-9 48 31)"><rect x="33" y="16" width="36" height="36" rx="7" fill="#D27C68" /><rect x="30" y="13" width="36" height="36" rx="7" fill="#EE9F8C" />
+                <text x="48" y="39" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-weight="700" font-size="24" fill="#fff">C</text></g>
+        </symbol>
+        <symbol id="t-bola" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="34" fill="#F2CF6B" />
+            <g clip-path="url(#clip-bola)" fill="none" stroke-width="15"><path d="M30 10C48 34 48 66 30 90" stroke="#9CC3E0" /><path d="M70 10C52 34 52 66 70 90" stroke="#EE9F8C" /></g>
+            <ellipse cx="38" cy="33" rx="7" ry="4.5" fill="#fff" opacity=".6" transform="rotate(-30 38 33)" />
+        </symbol>
+        <symbol id="t-ursinho" viewBox="0 0 100 100">
+            <ellipse cx="50" cy="80" rx="22" ry="17" fill="#C99A74" /><ellipse cx="50" cy="83" rx="12" ry="9.5" fill="#F1DCC6" />
+            <circle cx="29" cy="26" r="10" fill="#C99A74" /><circle cx="29" cy="26" r="5" fill="#F1DCC6" />
+            <circle cx="71" cy="26" r="10" fill="#C99A74" /><circle cx="71" cy="26" r="5" fill="#F1DCC6" />
+            <circle cx="50" cy="44" r="24" fill="#C99A74" /><ellipse cx="50" cy="52" rx="10.5" ry="8" fill="#F1DCC6" />
+            <ellipse cx="50" cy="48.5" rx="4" ry="3" fill="#4A3226" />
+            <path d="M46 55c2.5 2.4 5.5 2.4 8 0" fill="none" stroke="#4A3226" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="41" cy="40" r="2.7" fill="#3A2A20" /><circle cx="59" cy="40" r="2.7" fill="#3A2A20" />
+            <path d="M40 66l10 4 10-4-2 8-8-3-8 3z" fill="#EE9F8C" /><circle cx="50" cy="70" r="2.6" fill="#D27C68" />
+        </symbol>
+    </svg>
+
+    <main class="app">
+        <header class="topo">
+            <img src="img/marca.png" alt="" />
+            <div><b>Suelle Alves</b><small>Fonoaudióloga infantil · CRFa 3-12673-8</small></div>
+        </header>
+
+        <div class="progresso" id="progresso" aria-hidden="true"><i></i></div>
+
+        <form class="cartao" id="quiz" novalidate>
+
+            <!-- 0. Abertura -->
+            <section class="tela ativa" data-tela="0">
+                <div class="capa-foto">
+                    <img src="img/foto-hero.webp" alt="Suelle Alves, fonoaudióloga infantil, sorrindo" />
+                    <span class="selo">📍 Pedreiras - MA</span>
+                    <svg class="brinquedo" viewBox="0 0 100 100" style="width:92px;right:14px;bottom:-10px"><use href="#t-blocos" /></svg>
+                </div>
+                <p class="rotulo">Estou voltando pra casa</p>
+                <h1>Vou atender em Pedreiras e quero conhecer o seu filho</h1>
+                <p class="texto">A agenda presencial vai abrir em breve. Responda 4 perguntinhas e mande pelo WhatsApp para entrar na lista de prioridade. Leva menos de 1 minuto.</p>
+                <ul class="lista-bene">
+                    <li><span style="background:var(--ceu)">⭐</span>Prioridade quando a agenda abrir</li>
+                    <li><span style="background:var(--menta)">💬</span>Eu mesma falo com você no WhatsApp</li>
+                    <li><span style="background:var(--rosa)">🧸</span>Crianças de 2 a 12 anos</li>
+                </ul>
+                <div class="acoes"><button type="button" class="btn btn-terra" data-avancar>Quero entrar na lista →</button></div>
+            </section>
+
+            <!-- 1. Responsável -->
+            <section class="tela" data-tela="1">
+                <p class="rotulo">Pergunta 1 de 4</p>
+                <h2>Qual é o seu nome?</h2>
+                <p class="texto">Você é a mãe, o pai ou o responsável pela criança.</p>
+                <input class="campo" name="responsavel" autocomplete="name" placeholder="Seu nome" required minlength="2" />
+                <p class="aviso" role="alert"></p>
+                <div class="acoes"><button type="button" class="btn btn-voltar" data-voltar aria-label="Voltar">←</button><button type="button" class="btn btn-terra" data-avancar>Continuar</button></div>
+            </section>
+
+            <!-- 2. WhatsApp -->
+            <section class="tela" data-tela="2">
+                <p class="rotulo">Pergunta 2 de 4</p>
+                <h2>Prazer, <span data-nome>tudo bem</span>! Qual é o seu WhatsApp?</h2>
+                <p class="texto">É por ele que eu aviso quando a agenda de Pedreiras abrir.</p>
+                <input class="campo" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(99) 99999-9999" required />
+                <p class="aviso" role="alert"></p>
+                <div class="acoes"><button type="button" class="btn btn-voltar" data-voltar aria-label="Voltar">←</button><button type="button" class="btn btn-terra" data-avancar>Continuar</button></div>
+            </section>
+
+            <!-- 3. Criança -->
+            <section class="tela" data-tela="3">
+                <svg class="brinquedo" viewBox="0 0 100 100" style="width:70px;right:18px;top:16px"><use href="#t-ursinho" /></svg>
+                <p class="rotulo">Pergunta 3 de 4</p>
+                <h2 style="padding-right:64px">Qual é o nome da criança?</h2>
+                <p class="texto">Pode ser só o primeiro nome ou o apelido.</p>
+                <input class="campo" name="crianca" autocomplete="off" placeholder="Nome da criança" required minlength="2" />
+                <p class="aviso" role="alert"></p>
+                <div class="acoes"><button type="button" class="btn btn-voltar" data-voltar aria-label="Voltar">←</button><button type="button" class="btn btn-terra" data-avancar>Continuar</button></div>
+            </section>
+
+            <!-- 4. Idade -->
+            <section class="tela" data-tela="4">
+                <svg class="brinquedo" viewBox="0 0 100 100" style="width:58px;right:18px;top:18px"><use href="#t-bola" /></svg>
+                <p class="rotulo">Pergunta 4 de 4</p>
+                <h2 style="padding-right:56px">Quantos anos <span data-crianca>a criança</span> tem?</h2>
+                <div class="idades" id="idades"></div>
+                <p class="aviso" role="alert"></p>
+                <label class="consentimento"><input type="checkbox" name="consentimento" required />Autorizo enviar essas informações para a Suelle pelo WhatsApp e ser chamada por lá sobre o atendimento.</label>
+                <div class="acoes"><button type="button" class="btn btn-voltar" data-voltar aria-label="Voltar">←</button><button type="submit" class="btn btn-wa">Enviar pelo WhatsApp</button></div>
+            </section>
+
+            <!-- 5. Pronto -->
+            <section class="tela" data-tela="5">
+                <div class="confete">
+                    <svg class="brinquedo" viewBox="0 0 100 100" style="position:static;width:120px"><use href="#t-blocos" /></svg>
+                </div>
+                <p class="rotulo" style="text-align:center">Falta só um toque</p>
+                <h2 style="text-align:center">Agora é só apertar enviar no WhatsApp, <span data-nome></span> 🧡</h2>
+                <p class="texto" style="text-align:center">A mensagem já vai escrita. Assim que ela chegar, você entra na lista e eu te chamo quando a agenda de Pedreiras abrir.</p>
+                <dl class="resumo" id="resumo"></dl>
+                <div class="acoes" style="flex-direction:column">
+                    <a class="btn btn-wa" id="enviar-wa" target="_blank" rel="noopener noreferrer">Não abriu? Toque aqui para enviar</a>
+                </div>
+                <p class="nota">Enquanto isso, tem dicas toda semana no <a href="https://instagram.com/fonosuellealves" target="_blank" rel="noopener noreferrer" style="color:var(--terra)">@fonosuellealves</a></p>
+            </section>
+        </form>
+    </main>
+
+    <script>
+        const telas = [...document.querySelectorAll('.tela')];
+        const barra = document.getElementById('progresso');
+        const form = document.getElementById('quiz');
+        const dados = {};
+        let atual = 0;
+
+        // Idades: chips coloridos de 1 a 12
+        const cores = ['--ceu', '--sol', '--menta', '--rosa', '--lilas'];
+        const grade = document.getElementById('idades');
+        grade.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1).map((n, i) =>
+            `<button type="button" aria-pressed="false" data-idade="${n}" style="--c:var(${cores[i % 5]})">${n}<small>${n === 1 ? 'ano' : 'anos'}</small></button>`
+        ).join('');
+        grade.addEventListener('click', e => {
+            const b = e.target.closest('button');
+            if (!b) return;
+            grade.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+            dados.idade = +b.dataset.idade;
+            telas[4].querySelector('.aviso').textContent = '';
+        });
+
+        // Máscara de telefone (DDD + 9 dígitos)
+        const tel = form.whatsapp;
+        tel.addEventListener('input', () => {
+            const d = tel.value.replace(/\D/g, '').slice(0, 11);
+            tel.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
+                : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+        });
+
+        function valida(i) {
+            const tela = telas[i];
+            const aviso = tela.querySelector('.aviso');
+            const erro = msg => {
+                if (aviso) aviso.textContent = msg;
+                const c = tela.querySelector('.campo');
+                if (c) { c.classList.remove('erro'); void c.offsetWidth; c.classList.add('erro'); c.focus(); }
+                return false;
+            };
+            if (i === 1) {
+                const v = form.responsavel.value.trim();
+                if (v.length < 2) return erro('Me conta seu nome para eu saber com quem falo.');
+                dados.responsavel = v;
+            }
+            if (i === 2) {
+                const d = tel.value.replace(/\D/g, '');
+                if (d.length < 10) return erro('Confere o número com DDD, por favor.');
+                dados.whatsapp = tel.value;
+            }
+            if (i === 3) {
+                const v = form.crianca.value.trim();
+                if (v.length < 2) return erro('Qual é o nome da criança?');
+                dados.crianca = v;
+            }
+            if (i === 4) {
+                if (!dados.idade) return erro('Escolha a idade da criança.');
+                if (!form.consentimento.checked) return erro('Marque a autorização para eu poder te chamar.');
+            }
+            if (aviso) aviso.textContent = '';
+            return true;
+        }
+
+        function ir(n, voltando = false) {
+            telas[atual].classList.remove('ativa', 'voltando');
+            atual = n;
+            const t = telas[atual];
+            t.classList.toggle('voltando', voltando);
+            t.classList.add('ativa');
+            barra.classList.toggle('ativo', n > 0 && n < 5);
+            barra.querySelector('i').style.width = Math.min(n, 4) / 4 * 100 + '%';
+            const primeiro = (dados.responsavel || '').split(' ')[0];
+            document.querySelectorAll('[data-nome]').forEach(s => s.textContent = primeiro || 'tudo bem');
+            document.querySelectorAll('[data-crianca]').forEach(s => s.textContent = dados.crianca || 'a criança');
+            const campo = t.querySelector('.campo');
+            if (campo) setTimeout(() => campo.focus({ preventScroll: true }), 350);
+        }
+
+        form.addEventListener('click', e => {
+            if (e.target.closest('[data-avancar]') && valida(atual)) ir(atual + 1);
+            if (e.target.closest('[data-voltar]')) ir(atual - 1, true);
+        });
+
+        // Enter avança em vez de enviar o formulário
+        form.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && e.target.classList.contains('campo')) {
+                e.preventDefault();
+                if (valida(atual)) ir(atual + 1);
+            }
+        });
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!valida(4)) return;
+            // Sem planilha: as respostas chegam à Suelle pela mensagem pronta no WhatsApp
+
+            document.getElementById('resumo').innerHTML = [
+                ['Responsável', dados.responsavel], ['WhatsApp', dados.whatsapp],
+                ['Criança', dados.crianca], ['Idade', dados.idade + (dados.idade === 1 ? ' ano' : ' anos')]
+            ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v.toString().replace(/</g, '&lt;')}</dd></div>`).join('');
+
+            const msg = `Olá, Suelle! Entrei na lista de Pedreiras. Sou ${dados.responsavel}, responsável por ${dados.crianca}, de ${dados.idade} ${dados.idade === 1 ? 'ano' : 'anos'}.`;
+            const link = 'https://wa.me/5598982770705?text=' + encodeURIComponent(msg);
+            document.getElementById('enviar-wa').href = link;
+            ir(5);
+            window.open(link, '_blank', 'noopener');
+        });
+    </script>
+</body>
+
+</html>
