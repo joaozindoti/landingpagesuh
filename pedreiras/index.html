@@ -2,6 +2,13 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Google tag (GTM-KR5QHJCV) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KR5QHJCV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Suelle Alves em Pedreiras | Lista de prioridade</title>
@@ -716,6 +723,7 @@
             e.preventDefault();
             if (!valida(5)) return;
             // Sem planilha: as respostas chegam à Suelle pela mensagem pronta no WhatsApp
+            dataLayer.push({ event: 'generate_lead', cidade: dados.cidade, idade: dados.idade });
 
             document.getElementById('resumo').innerHTML = [
                 ['Responsável', dados.responsavel], ['WhatsApp', dados.whatsapp], ['Cidade', dados.cidade],
