@@ -291,6 +291,30 @@
             color: #C25C46;
         }
 
+        .cidades {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .cidades button {
+            font: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 16px 10px;
+            border-radius: 14px;
+            border: 0;
+            background: var(--c);
+            color: var(--tinta);
+            cursor: pointer;
+        }
+
+        .cidades button[aria-pressed="true"] {
+            background: var(--terra);
+            color: var(--creme);
+        }
+
         .idades {
             margin-top: 20px;
             display: grid;
@@ -498,7 +522,7 @@
                 </div>
                 <p class="rotulo">Estou voltando pra casa</p>
                 <h1>Vou atender em Pedreiras e quero conhecer o seu filho</h1>
-                <p class="texto">A agenda presencial vai abrir em breve. Responda 4 perguntinhas e mande pelo WhatsApp para entrar na lista de prioridade. Leva menos de 1 minuto.</p>
+                <p class="texto">A agenda presencial vai abrir em breve. Responda 5 perguntinhas e mande pelo WhatsApp para entrar na lista de prioridade. Leva menos de 1 minuto.</p>
                 <ul class="lista-bene">
                     <li><span style="background:var(--ceu)">⭐</span>Prioridade quando a agenda abrir</li>
                     <li><span style="background:var(--menta)">💬</span>Eu mesma falo com você no WhatsApp</li>
@@ -509,7 +533,7 @@
 
             <!-- 1. Responsável -->
             <section class="tela" data-tela="1">
-                <p class="rotulo">Pergunta 1 de 4</p>
+                <p class="rotulo">Pergunta 1 de 5</p>
                 <h2>Qual é o seu nome?</h2>
                 <p class="texto">Você é a mãe, o pai ou o responsável pela criança.</p>
                 <input class="campo" name="responsavel" autocomplete="name" placeholder="Seu nome" required minlength="2" />
@@ -519,7 +543,7 @@
 
             <!-- 2. WhatsApp -->
             <section class="tela" data-tela="2">
-                <p class="rotulo">Pergunta 2 de 4</p>
+                <p class="rotulo">Pergunta 2 de 5</p>
                 <h2>Prazer, <span data-nome>tudo bem</span>! Qual é o seu WhatsApp?</h2>
                 <p class="texto">É por ele que eu aviso quando a agenda de Pedreiras abrir.</p>
                 <input class="campo" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(99) 99999-9999" required />
@@ -527,10 +551,26 @@
                 <div class="acoes"><button type="button" class="btn btn-voltar" data-voltar aria-label="Voltar">←</button><button type="button" class="btn btn-terra" data-avancar>Continuar</button></div>
             </section>
 
+            <!-- 3. Cidade -->
+            <section class="tela" data-tela="3">
+                <p class="rotulo">Pergunta 3 de 5</p>
+                <h2>Em qual cidade vocês moram?</h2>
+                <p class="texto">Atendo presencialmente em Pedreiras. Se for de outra cidade, me conta também.</p>
+                <div class="cidades" id="cidades">
+                    <button type="button" aria-pressed="false" style="--c:var(--ceu)">Pedreiras</button>
+                    <button type="button" aria-pressed="false" style="--c:var(--sol)">Trizidela do Vale</button>
+                    <button type="button" aria-pressed="false" style="--c:var(--menta)">Lima Campos</button>
+                    <button type="button" aria-pressed="false" style="--c:var(--rosa)" data-outra>Outra cidade</button>
+                </div>
+                <input class="campo" name="cidade" autocomplete="address-level2" placeholder="Qual cidade?" hidden />
+                <p class="aviso" role="alert"></p>
+                <div class="acoes"><button type="button" class="btn btn-voltar" data-voltar aria-label="Voltar">←</button><button type="button" class="btn btn-terra" data-avancar>Continuar</button></div>
+            </section>
+
             <!-- 3. Criança -->
             <section class="tela" data-tela="3">
                 <svg class="brinquedo" viewBox="0 0 100 100" style="width:70px;right:18px;top:16px"><use href="#t-ursinho" /></svg>
-                <p class="rotulo">Pergunta 3 de 4</p>
+                <p class="rotulo">Pergunta 4 de 5</p>
                 <h2 style="padding-right:64px">Qual é o nome da criança?</h2>
                 <p class="texto">Pode ser só o primeiro nome ou o apelido.</p>
                 <input class="campo" name="crianca" autocomplete="off" placeholder="Nome da criança" required minlength="2" />
@@ -541,7 +581,7 @@
             <!-- 4. Idade -->
             <section class="tela" data-tela="4">
                 <svg class="brinquedo" viewBox="0 0 100 100" style="width:58px;right:18px;top:18px"><use href="#t-bola" /></svg>
-                <p class="rotulo">Pergunta 4 de 4</p>
+                <p class="rotulo">Pergunta 5 de 5</p>
                 <h2 style="padding-right:56px">Quantos anos <span data-crianca>a criança</span> tem?</h2>
                 <div class="idades" id="idades"></div>
                 <p class="aviso" role="alert"></p>
@@ -584,7 +624,20 @@
             if (!b) return;
             grade.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
             dados.idade = +b.dataset.idade;
-            telas[4].querySelector('.aviso').textContent = '';
+            telas[5].querySelector('.aviso').textContent = '';
+        });
+
+        // Cidade: botões rápidos ou "Outra cidade" com campo livre
+        const cidades = document.getElementById('cidades');
+        cidades.addEventListener('click', e => {
+            const b = e.target.closest('button');
+            if (!b) return;
+            cidades.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+            const outra = b.hasAttribute('data-outra');
+            form.cidade.hidden = !outra;
+            dados.cidade = outra ? '' : b.textContent + ' - MA';
+            if (outra) form.cidade.focus();
+            telas[3].querySelector('.aviso').textContent = '';
         });
 
         // Máscara de telefone (DDD + 9 dígitos)
@@ -615,11 +668,15 @@
                 dados.whatsapp = tel.value;
             }
             if (i === 3) {
+                if (!form.cidade.hidden) dados.cidade = form.cidade.value.trim();
+                if (!dados.cidade || dados.cidade.length < 2) return erro(form.cidade.hidden ? 'Escolha a cidade.' : 'Qual é a cidade?');
+            }
+            if (i === 4) {
                 const v = form.crianca.value.trim();
                 if (v.length < 2) return erro('Qual é o nome da criança?');
                 dados.crianca = v;
             }
-            if (i === 4) {
+            if (i === 5) {
                 if (!dados.idade) return erro('Escolha a idade da criança.');
                 if (!form.consentimento.checked) return erro('Marque a autorização para eu poder te chamar.');
             }
@@ -633,8 +690,8 @@
             const t = telas[atual];
             t.classList.toggle('voltando', voltando);
             t.classList.add('ativa');
-            barra.classList.toggle('ativo', n > 0 && n < 5);
-            barra.querySelector('i').style.width = Math.min(n, 4) / 4 * 100 + '%';
+            barra.classList.toggle('ativo', n > 0 && n < 6);
+            barra.querySelector('i').style.width = Math.min(n, 5) / 5 * 100 + '%';
             const primeiro = (dados.responsavel || '').split(' ')[0];
             document.querySelectorAll('[data-nome]').forEach(s => s.textContent = primeiro || 'tudo bem');
             document.querySelectorAll('[data-crianca]').forEach(s => s.textContent = dados.crianca || 'a criança');
@@ -657,18 +714,27 @@
 
         form.addEventListener('submit', e => {
             e.preventDefault();
-            if (!valida(4)) return;
+            if (!valida(5)) return;
             // Sem planilha: as respostas chegam à Suelle pela mensagem pronta no WhatsApp
 
             document.getElementById('resumo').innerHTML = [
-                ['Responsável', dados.responsavel], ['WhatsApp', dados.whatsapp],
+                ['Responsável', dados.responsavel], ['WhatsApp', dados.whatsapp], ['Cidade', dados.cidade],
                 ['Criança', dados.crianca], ['Idade', dados.idade + (dados.idade === 1 ? ' ano' : ' anos')]
             ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v.toString().replace(/</g, '&lt;')}</dd></div>`).join('');
 
-            const msg = `Olá, Suelle! Entrei na lista de Pedreiras. Sou ${dados.responsavel}, responsável por ${dados.crianca}, de ${dados.idade} ${dados.idade === 1 ? 'ano' : 'anos'}.`;
+            const msg = [
+                'Olá, Suelle! 👋 Quero entrar na *lista de prioridade de Pedreiras*.',
+                '',
+                `*Responsável:* ${dados.responsavel}`,
+                `*WhatsApp:* ${dados.whatsapp}`,
+                `*Cidade:* ${dados.cidade}`,
+                '',
+                `*Criança:* ${dados.crianca}`,
+                `*Idade:* ${dados.idade} ${dados.idade === 1 ? 'ano' : 'anos'}`
+            ].join('\n');
             const link = 'https://wa.me/5598982770705?text=' + encodeURIComponent(msg);
             document.getElementById('enviar-wa').href = link;
-            ir(5);
+            ir(6);
             window.open(link, '_blank', 'noopener');
         });
     </script>
